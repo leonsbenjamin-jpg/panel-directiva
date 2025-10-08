@@ -1,0 +1,266 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Asegurar que html, body y root ocupen toda la pantalla */
+html, body, #root {
+  width: 100%;
+  height: 100vh;
+}
+
+/* Body */
+body {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #f4f6f9;
+  color: #333;
+  font-size: 16px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 18vw; /* ancho proporcional */
+  min-width: 230px;
+  max-width: 280px;
+  background-color: #1e1e2f;
+  color: #fff;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  height: 100vh; /* sidebar llena toda la altura */
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.sidebar nav ul {
+  list-style: none;
+}
+
+.sidebar nav ul li {
+  margin: 15px 0;
+}
+
+.sidebar nav ul li a, .sidebar nav ul li button {
+  color: #cfcfcf;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: block;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li button:hover {
+  background-color: #3b3b5c;
+  color: #fff;
+}
+
+/* Contenedor principal */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 100vh; /* fuerza a llenar la altura */
+}
+
+/* Header */
+.header {
+  background-color: #fff;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  color: #1e1e2f;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info span {
+  font-weight: bold;
+  color: #444;
+}
+
+.user-info button {
+  background-color: #1e1e2f;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.user-info button:hover {
+  background-color: #3b3b5c;
+}
+
+/* Área de contenido */
+.content {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  min-height: 0; /* importante para que flex funcione */
+}
+
+.content h2 {
+  margin-bottom: 15px;
+  color: #1e1e2f;
+  font-size: 1.3rem;
+}
+
+.content p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Secciones */
+.seccion {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th, table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+table th {
+  background-color: #1e1e2f;
+  color: #fff;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Formularios */
+form {
+  margin: 15px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+form input, form select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  flex: 1;
+  min-width: 200px;
+}
+
+form button {
+  background-color: #1e1e2f;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background-color: #000000;
+}
+
+/* Listas */
+ul {
+  margin-top: 10px;
+  list-style: none;
+}
+
+ul li {
+  margin-bottom: 8px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  color: #333;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  margin-left: 50px;
+  margin-bottom: 20px;
+}
+
+.logo-img {
+  width: 60px;
+  height: 60px;
+  background-color: #fff;
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  margin-right: 10px;
+  overflow: hidden;
+  padding: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo-img img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 100%;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar nav ul {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .main-content {
+    flex-grow: 1;
+  }
+
+  form {
+    flex-direction: column;
+  }
+}
